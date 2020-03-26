@@ -33,6 +33,33 @@ Windows x86/x64 (AnyCPU)
 * Rename StaticDefaultWords.xml to LingoWords.xml and put it in the same folder as the executable and DLL's
 Note: I have written a powershell script to perform the move & rename steps for me, you can do the same. Just make sure the dll's are in Path and LingoWords.xml (the default collection of words) is in same folder as the exe.
 
+# XML Schema
+Very simple, easy to work with, single-rooted elements.
+
+## Example
+`<?xml version="1.0" encoding="utf-8" ?>`
+
+`<Words>`
+
+`  <Item>`
+
+`    <Category>CSharp</Category>`
+
+`    <Word>method</Word>`
+
+`  </Item>`
+
+`</Words>`
+
+
+## Notes on XML format and editing
+* You can feel free to edit the LingoWords.xml file. Note the requirements below. If you bungle the XML that's okay just copy  from the defaultLingoWords.xml file.
+* The root element is Words. There should be only one.
+* When a new Category is added, it is appended to root Words as a descendant element, and a new Word element **must** be added as well.
+* When a new Word is added is **must** be after the a Category element.
+* Category and Word elements are always descendants of an Item element.
+* Editing by hand is okay (of course) but the code should always produce a valid document that follows these rules.
+
 # How To Use
 This is a fairly simple program. It is meant for generating bingo boards in a very simplistic way. Playing a round of "Bingo" is not yet possible.
 
